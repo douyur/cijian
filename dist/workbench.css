@@ -103,8 +103,19 @@
   gap: 16px;
   min-height: 52px;
 }
-.report-keyword { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.report-keyword { display: flex; align-items: center; gap: 9px; min-width: 0; flex-wrap: wrap; }
 .report-keyword .risk-badge { padding: 4px 7px; font-size: .8125rem; }
+.confidence-badge {
+  padding: 2px 6px;
+  border: 1px solid #ddd2f8;
+  border-radius: 5px;
+  background: #f6f2ff;
+  color: var(--purple-dark);
+  font-size: .75rem;
+  white-space: nowrap;
+}
+.legend b { font-weight: 650; }
+.legend .risk-high, .legend .risk-medium, .legend .risk-low { color: var(--risk); }
 .report-library, .report-explanation { color: var(--muted); font-size: .875rem; line-height: 1.6; overflow-wrap: anywhere; }
 .report-label { margin-right: 7px; color: #514760; font-weight: 650; }
 .report-actions { display: flex; align-items: center; gap: 3px; }

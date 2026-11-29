@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const levels = { high: '高风险', medium: '敏感词', low: '提示' };
+  const levels = { high: '禁用词', medium: '敏感词', low: '提示' };
   const scenarios = {
     general: { label: '通用词库', icon: 'globe' },
     xiaohongshu: { label: '小红书', icon: 'bookmark' },
@@ -79,7 +79,7 @@
     ['channels', 'medium', '视频号互动与交易', '核对转发激励、站外交易与真实试用权益。', '', '转发领红包|分享朋友圈领奖|分享后截图领现金|集赞领奖|拉人入群领现金|转发后免费领取|视频号口令领福利|免费线下试用|拆封也能无条件退款|免费试用七天|个人二维码付款', 'channels'],
     ['all', 'high', '排名与领先', '用于商品排名时，核对比较范围、统计时间和可验证的数据。表示顺序或编号时应结合语境。', '', '第一|第1|第壹|NO.1|NO 1|NO1|TOP1|TOP 1|TOP.1|NUMBER ONE|第1名|全网第壹', 'evidence'],
     ['all', 'high', '绝对化用语', '用于宣称商品或服务优越性时，核对比较范围、对象和证明材料。', '', '最好|最强|最优|最牛|最顶|顶级|极致|顶尖|唯一|至尊|极品|之最|最划算|最便宜|最优惠|最有效|最可靠|最权威|最畅销|最高端|最专业|最受欢迎|最低价|最高档|天花板|销量王|性价比之王', 'absolute'],
-    ['all', 'medium', '绝对化用语', '用于广告中的比较或极限表述时需核对依据。表示时间或程度时请结合语境判断。', '', '最', 'absolute'],
+    ['all', 'high', '绝对化用语', '按平台禁用词口径，「最」字类表述不得使用；表示时间或程度的客观用法应改写。', '', '最', 'absolute'],
     ['all', 'low', '绝对化用语', '短词需要结合上下文。普通时间、程度、顺序和评价描述可按实际语境判断。', '', '优秀|首选|高端|顶配|首发|首秀|首款', 'absolute'],
     ['all', 'medium', '排名与领先', '用于市场地位或竞争优势声称时，核对适用范围和事实依据。', '', '领先|首创|首家|独创|首例|独占|垄断|冠军|断层领先|全国领先|全行业领先|首创品牌|全球首发|国内首创|排第一', 'evidence'],
     ['all', 'medium', '外部引导', '涉及发布站外账号、联系方式或引导交易时，核对平台规则。单纯提及品牌需结合上下文。', '', '微信|微信号|微信群|企微号|加企微|加好友|加我号|加群聊|进群聊|站外购|私下买|私下付|加VX|加薇信|加微号|微 信|微信联系|微信下单|私信微信|微信私聊|微信客服|企业微信|微信收款码|VX号|V我', 'xiaohongshuTraffic'],
@@ -98,8 +98,8 @@
 
     ['all', 'high', '绝对化用语', '商品宣传若声称超越同行、具有排他地位或作无限承诺，请核对比较边界与实证。', '', '中国第一|全国之首|全行业之首|市占率冠军|全网销量王|销量天花板|最佳品质|最强性能|最可靠品牌|最高荣誉|最优质|最正宗|无可比拟|无人能及|无出其右|业内无敌|碾压同行|完胜同类|无敌品质|绝不再有|全网独一份|仅此一家|仅此一款|唯一在售|全网独有|终身有效|永久见效', 'absolute'],
     ['all', 'medium', '绝对化用语', '用作营销修饰时需核对事实、比较对象及时间条件。客观简称按语境判断。', '', '绝对|绝佳|极佳|极好|极具|极低|极高|顶端|巅峰|尖端|终极|一流|无双|万能|全能|永久|百分百|百分之百|100%|100.00%|零成本|0成本|独具|独有|绝版|最先进|最科学|最新技术|不可复制|无敌|完美|绝后|空前|极致体验|天下一绝', 'absolute'],
-    ['all', 'medium', '绝对化用语', '确认广告中的等级、品质或技术比较有可验证依据，客观规格和同品牌比较按原语境判断。', '', '最高|最低|最大|最小|最高技术|最安全|最优秀|最前沿|最精准|最舒适|最轻便|最省钱|最高科技|最成熟|最新科技|全球级|宇宙级|顶级工艺|顶级享受|顶格配置|最佳配方|打破行业极限|填补国内空白|填补国际空白|数一数二|不二之选|全球领先科技', 'absolute'],
-    ['all', 'low', '绝对化用语', '短词用于客观时间、程度或规格时保留原意，用于比较宣传时核对证据。', '', '最新|特级|超甲级|全网|全平台|绝不|极美|臻品|至臻|王牌|金牌|销冠|领先上市|行业翘楚', 'absolute'],
+    ['all', 'medium', '绝对化用语', '确认广告中的等级、品质或技术比较有可验证依据，客观规格和同品牌比较按原语境判断。', '', '最低|最小|最高技术|最安全|最优秀|最前沿|最精准|最舒适|最轻便|最省钱|最高科技|最成熟|最新科技|全球级|宇宙级|顶级工艺|顶级享受|顶格配置|最佳配方|打破行业极限|填补国内空白|填补国际空白|数一数二|不二之选|全球领先科技', 'absolute'],
+    ['all', 'low', '绝对化用语', '短词用于客观时间、程度或规格时保留原意，用于比较宣传时核对证据。', '', '最新|特级|超甲级|全网|全平台|绝不|极美|臻品|至臻|王牌|销冠|领先上市|行业翘楚', 'absolute'],
     ['all', 'medium', '资质与宣传依据', '核对授权、荣誉或产地资料，避免以标识、名义或身份暗示未经证实的认可。', '', '质检免检|国家级产品|官方唯一授权|国家权威认证|专家联名推荐|医院同款|军工品质|国宴同款|国宾专用|博物馆独家授权|地理标志正宗产地|独家货源|特批采购|权威机构背书|国际领先技术', 'advertising'],
     ['all', 'medium', '广告与营销引导', '核对直播或短视频里展示的评价、热销氛围、体验和公益情节是否真实。', '', '伪造用户评价|购买虚假订单|代刷观看量|代投虚假票|假评论带节奏|雇水军控评|直播间订单造假|虚构成交截图|虚构名人背书|合成明星带货|冒充医生带货|假公益带货|虚构捐款截图|摆拍卖惨带货|摆拍贫困求助|公益捐赠返佣', 'liveCommerce'],
     ['all', 'low', '价格比较', '核对价格标签、优惠计算基准和实际到手价，确保适用条件和限制充分展示。', '', '破价|抄底价|历史低价|内购价|最低到手价|补贴后仅需|实际仅需|预估优惠价|官方补贴力度|跨平台比价|对比款价格|划线价|建议零售价|同款零售价|专属补贴券|全场半价|比线下更便宜|过点恢复原价', 'platformPrices'],
@@ -136,19 +136,146 @@
     ['xiaohongshu', 'high', '受限品类', '涉及药品、医疗器械和受限商品的购买推广时，核对类目准入与资质，请结合原文区分讨论与销售行为。', '', '处方药盲盒|药品盲盒|医疗器械盲盒|私售处方药|红绿色盲隐形眼镜|电子烟找我拿货|烟弹整箱批发|无证出售医疗器械|无批号进口药|无资质代开处方药', 'xiaohongshuRestricted'],
     ['douyin', 'high', '受限品类', '涉及法规禁售商品、盗版或隐私信息交易的推广，请核对平台禁售规则与实际交易目的。', '', '私售管制药品|网络代购处方药|烟弹直播下单|烟丝批发快递|烟草线上零售|假证包过审核|出售假检验报告|电子盗版付费课|盗版电影付费网盘|出售他人身份证号|代卖实名银行卡|批量出售个人手机号', 'douyinRestricted'],
     ['channels', 'medium', '受限品类', '涉及需要特殊许可的品类或服务时，核对资质、直播场景及平台允许范围。', '', '代购彩票收款|直播间代买彩票|找主播配处方药|线下预约无证医美|戴隐形眼镜治近视|保健品直播当药卖|信用卡套现收费|卖电话卡不实名|直播办低价流量卡|法拍房按群里链接报名', 'channelsRestricted'],
-    ['commerce', 'medium', '交易与售后', '核对是否通过红包、代金券或售后条件诱导指定评价，避免掩盖差评和虚构成交。', '', '好评送代金券|五星评价返券|返款只限好评|给全五分发红包|晒图给红包|评论返现金|好评后发赠品|追评发返款|删差评才退款|差评改五星返钱|改评价补运费|好评解锁售后|给好评才补差价|虚构成交件数|虚构浏览和收藏数据', 'unfairCompetition']
+    ['commerce', 'medium', '交易与售后', '核对是否通过红包、代金券或售后条件诱导指定评价，避免掩盖差评和虚构成交。', '', '好评送代金券|五星评价返券|返款只限好评|给全五分发红包|晒图给红包|评论返现金|好评后发赠品|追评发返款|删差评才退款|差评改五星返钱|改评价补运费|好评解锁售后|给好评才补差价|虚构成交件数|虚构浏览和收藏数据', 'unfairCompetition'],
+
+    ['all', 'high', '绝对化用语', '按平台禁用词口径，「最高」「最大」属极限表述，不得用于广告宣传。', '', '最高|最大', 'absolute'],
+    ['all', 'high', '资质与宣传依据', '「金牌」类荣誉与评级需有可核验的授予主体和有效期，平台口径按禁用词处理。', '', '金牌', 'advertising'],
+    ['all', 'high', '排名与领先', '「第二」用于排名宣传属比较性表述，需明确统计范围与依据，平台口径按禁用词处理。', '', '第二', 'evidence'],
+    ['all', 'high', '安全承诺', '「安全」单独出现即构成安全性暗示，不得作为宣传用语；描述标准时应写明具体指标。', '请按说明使用', '安全', 'advertising'],
+    ['all', 'high', '敏感表述', '涉及法律法规禁止的表述，按平台禁用词处理并立即改写。', '', '大法', 'advertising'],
+    ['all', 'medium', '绝对化用语', '「永远」属无期限承诺，应改为具体期限或有依据的描述。', '', '永远', 'absolute'],
+    ['all', 'medium', '资质与宣传依据', '「国家」单独出现易被理解为国家级背书，需核对具体主体与授权范围。', '', '国家', 'advertising'],
+    ['all', 'medium', '效果承诺', '「高效」属效果承诺，需有可验证依据，或改为具体的效果描述。', '', '高效', 'advertising'],
+    ['all', 'medium', '医疗与功效', '「护法」常被用作「护肤」的规避写法，按敏感词处理。', '', '护法', 'xiaohongshuCosmetics']
   ];
+
+  const levelOrder = { high: 0, medium: 1, low: 2 };
 
   const sourceByCategory = {
     '排名与领先': 'evidence', '绝对化用语': 'absolute', '效果承诺': 'advertising',
     '安全承诺': 'advertising', '收益承诺': 'advertising', '资质与宣传依据': 'advertising',
     '外部引导': 'internet', '医疗与功效': 'advertising', '促销用语': 'prices', '价格比较': 'prices',
-    '种草与互动': 'xiaohongshu', '直播与交易引导': 'douyin', '交易与售后': 'taobao', '视频号互动与交易': 'channels'
+    '种草与互动': 'xiaohongshu', '直播与交易引导': 'douyin', '交易与售后': 'taobao', '视频号互动与交易': 'channels',
+    '敏感表述': 'advertising'
   };
+
+  // 分级口径：级别由「最强含义下的法律或平台后果」决定，误报交给 confidence 与语境规则。
+  // categoryMap 把历史分类并入 13 个问题类型；渠道仍由 scope 表达。
+  const categories = {
+    absolute: { label: '绝对化与排名', basis: 'law' },
+    promise: { label: '效果与安全承诺', basis: 'law' },
+    profit: { label: '收益承诺', basis: 'law' },
+    medical: { label: '医疗与功效', basis: 'law' },
+    ingredient: { label: '成分与品质', basis: 'law' },
+    qualification: { label: '资质与背书', basis: 'law' },
+    price: { label: '价格与促销', basis: 'law' },
+    transaction: { label: '交易与售后', basis: 'platform' },
+    traffic: { label: '站外导流', basis: 'platform' },
+    engagement: { label: '互动激励', basis: 'platform' },
+    fakeMarketing: { label: '虚假营销与演示', basis: 'platform' },
+    restricted: { label: '受限品类', basis: 'law' },
+    sensitive: { label: '敏感表述', basis: 'law' }
+  };
+  const categoryMap = {
+    '绝对化用语': 'absolute', '排名与领先': 'absolute', '种草夸大宣传': 'absolute',
+    '效果承诺': 'promise', '安全承诺': 'promise',
+    '收益承诺': 'profit',
+    '医疗与功效': 'medical',
+    '成分与品质': 'ingredient',
+    '资质与宣传依据': 'qualification',
+    '促销用语': 'price', '价格比较': 'price',
+    '交易与售后': 'transaction', '直播与交易引导': 'transaction',
+    '外部引导': 'traffic',
+    '种草与互动': 'engagement', '视频号互动与交易': 'engagement',
+    '广告与营销引导': 'fakeMarketing',
+    '受限品类': 'restricted',
+    '敏感表述': 'sensitive'
+  };
+  const fixedLevels = { promise: 'high', profit: 'high', restricted: 'high', ingredient: 'medium', engagement: 'medium', traffic: 'medium' };
+  const escalations = {
+    medical: /(治|疗|癌|病|降压|降血|降糖|降脂|血压|血糖|血脂|血管|软化|消炎|杀菌|抑菌|抗敏|抗过敏|祛斑|祛痘|祛疤|疤|除皱|去皱|抗皱|抗衰|逆龄|减肥|瘦身|减脂|燃脂|排毒|溶脂|补肾|养肝|助眠|止痛|止痒|活血|祛湿|祛寒|药妆|药用|医用|医美|高血压|糖尿病|戒烟|炎症)/u,
+    qualification: /(国家级|国家免检|政府|央视|军工|国宴|国宾|外交|军队|医院|三甲|协会|国家机关|国家重点)/u,
+    price: /(先涨|虚标|标错|高邮|改价|一元|亏本|漏洞|更低价|贵了返钱)/u,
+    transaction: /(刷单|补单|改评|删评|返现|返利|刷销量|刷好评|刷评价|刷成交|改差评|返好评|好评返|好评免|好评送|好评后|追评|五星|虚构成交|虚构浏览|专拍)/u,
+    traffic: /(加微信|加V|加我|加企微|企业微信|微信转账|微信下单|微信联系|微信客服|微信收款码|私信发|私聊|私我|扫码|收款码|付款码|转账|打款|押金|口令|进群|加群|群内|群里|群接龙|群主|站外|第三方|私下|好友|小黄车|橱窗|购物车|主页有|签名|电话|手机号|银行卡|账户|VX|V我|留微|留号|导流|引流)/u,
+    fakeMarketing: /(假|摆拍|冒充|伪造|虚构|编造|水军|虚假|刷|演戏|剧本|苦情|卖惨|内定)/u,
+    engagement: /(返现|返利|红包|现金|领奖|抽奖|返款|提现|打赏|返佣|刷|买粉|买赞|内定|免单)/u
+  };
+  const levelOverrides = { '高效': 'medium' };
+  // 绝对化的三档边界：排他与最强断言禁用，首创、领先、十大品牌敏感，客观时间与等级提示。
+  const absoluteLevels = {
+    '排第一': 'high', '连续夺冠': 'high', '销量断层第一': 'high', '连续销量第一': 'high',
+    '市场份额第一': 'high', '口碑第一': 'high', '冠军': 'high',
+    '空前': 'high', '绝后': 'high', '前无古人后无来者': 'high',
+    '最先进': 'high', '最科学': 'high', '最优秀': 'high', '最成熟': 'high', '最精准': 'high',
+    '最前沿': 'high', '最高技术': 'high', '最高科技': 'high', '最安全': 'high',
+    '仅此一次': 'high', '只此一家': 'high', '放眼同类无对手': 'high', '第一手独家货源': 'high',
+    '独家首发款': 'high', '只在本店售卖': 'high', '同类不二选择': 'high', '全网首推': 'high',
+    '国内唯一在售': 'high', '仅此一款在售': 'high',
+    '国际一流': 'medium', '销冠': 'medium', '王牌': 'medium', '行业翘楚': 'medium',
+    '臻品': 'medium', '至臻': 'medium', '极美': 'medium',
+    '最低': 'medium', '最小': 'medium', '最轻便': 'medium', '最省钱': 'medium', '最舒适': 'medium',
+    '最新技术': 'medium', '最新科技': 'medium',
+    '世界首款': 'medium', '全行业首个': 'medium', '领跑全行业': 'medium', '行业领跑者': 'medium',
+    '全国十大品牌之一': 'medium', '世界十大品牌之一': 'medium',
+    '独家在售': 'medium', '独家首发款': 'medium', '第一手独家货源': 'medium', '全网首推': 'medium'
+  };
+  // 交易与售后里的错位词：导流回到站外导流，虚假数据与评价操控升禁用，诈骗话术归虚假营销。
+  const reassigned = new Map([
+    ...['私信转账', '站外补差', '先私付后发货', '拍下后私下转账', '直播间进群下单', '脱离平台交易',
+      '私信发收款码', '单独发付款码', '留微', '扣微', '找小号', '有小号', '主页有微', '看签名加我',
+      '搜索同名店', '私信小号', '暗号领福利', '联系客服扫码', '加我微信给你售后', '转账单独补运费'
+    ].map(word => [word, { key: 'traffic', level: 'high' }]),
+    ...['先转账再开通提现', '找群里老师带单', '短视频引流进骗局', '冒充平台通知退款', '冒充平台领补贴'
+    ].map(word => [word, { key: 'fakeMarketing', level: 'high' }])
+  ]);
+  const transactionHigh = new Set([
+    '购买粉丝', '刷转评赞', '直播刷榜', '虚构买家评价', '直播间抽奖必得', '福袋内定',
+    '代刷粉丝', '代刷流水', '刷人气套餐', '百万赞速刷', '直播间水军代发', '批量小号刷评论',
+    '付款上热门保涨粉', '付费代点赞', '拿假账户做成交',
+    '评价后领红包', '好评赠礼', '返款只限好评', '晒图给红包', '删差评才退款', '好评解锁售后',
+    '给全五分发红包', '给好评才补差价'
+  ]);
+  // 价格类的中档：极端低价与贬损性表述，需核对成本与依据。
+  const raiseMedium = {
+    price: /(跳楼价|赔本|亏本|骨折价|破价|破底价|地板价|抄底价|零元购|一折|二折|三折|血亏)/u
+  };
+  const contextWords = new Set([
+    '最', '第二', '安全', '国家', '最新', '首发', '首秀', '首款', '高端', '顶配', '优秀',
+    '全网', '全平台', '微信', '私信', '二维码', '手机号', '联系方式', '扫码', '加群', '加好友',
+    '企微', '私聊', '留资', '导流', '引流', '高效'
+  ]);
+  const basisLabels = { law: '法律/行政法规', platform: '平台规则', practice: '行业惯例' };
+
+  function taxonomy(rule) {
+    const override = reassigned.get(rule.word);
+    const key = override?.key || categoryMap[rule.category] || 'sensitive';
+    const meta = categories[key];
+    const escalate = escalations[key];
+    const raised = escalate && (escalate.test(rule.word) || (key === 'traffic' && rule.scope !== 'all')) ? 'high' : null;
+    let level = rule.level;
+    for (const candidate of [fixedLevels[key], raised]) {
+      if (candidate && levelOrder[candidate] < levelOrder[level]) level = candidate;
+    }
+    if (levelOverrides[rule.word]) level = levelOverrides[rule.word];
+    if (key === 'absolute' && absoluteLevels[rule.word]) level = absoluteLevels[rule.word];
+    const mid = raiseMedium[key];
+    if (mid && mid.test(rule.word) && levelOrder[level] > levelOrder.medium) level = 'medium';
+    if (transactionHigh.has(rule.word)) level = 'high';
+    if (override) level = override.level;
+    return {
+      ...rule,
+      category: meta.label,
+      categoryKey: key,
+      level,
+      confidence: contextWords.has(rule.word) ? 'context' : 'certain',
+      basis: meta.basis
+    };
+  }
+
   const builtIn = groups.flatMap(([scope, level, category, detail, suggestion, words, source]) =>
     words.split('|').map(word => ({ word, scope, level, category, detail, suggestion, source: source || sourceByCategory[category] }))
-  );
-  const levelOrder = { high: 0, medium: 1, low: 2 };
+  ).map(taxonomy);
   const ignoredCharacter = /[\u200b-\u200d\u2060\ufeff]/u;
   const latin = /[a-z0-9_]/u;
 
@@ -192,10 +319,19 @@
     }
   }
 
-  function contextualRule(rule, suffix) {
+  function contextualRule(rule, suffix, prefix = '') {
     if (rule.scope !== 'all') return rule;
-    if (['第一', '第1', '第壹'].includes(rule.word) && /^(?:步|天(?!猫)|次|章|节|页|段|部分|条|题|行(?!业)|项|阶段|季度|学期|课|届|轮|版|季|集|期(?!望))/u.test(suffix)) {
+    if (['第一', '第1', '第壹', '第二'].includes(rule.word) && /^(?:步|天(?!猫)|次|章|节|页|段|部分|条|题|行(?!业)|项|阶段|季度|学期|课|届|轮|版|季|集|期(?!望))/u.test(suffix)) {
       return { ...rule, level: 'low', detail: '当前命中紧跟步骤、时间或编号用词。用于排序宣传时仍需核对语境与依据。' };
+    }
+    if (rule.word === '最' && /^(?:近|后|终|初|多|少|早|晚|先|末|为|不|让|令|起)/u.test(suffix)) {
+      return { ...rule, level: 'low', detail: '当前命中用于时间、程度或顺序描述。作为极限宣传用语时仍按禁用词处理。' };
+    }
+    if (rule.word === '安全' && /(?:食品|交通|生产|国家|网络|信息|数据|消防|用电|人身|公共|质量|制度|隐患|事故|标准|检查|防护)$/u.test(prefix)) {
+      return { ...rule, level: 'low', detail: '当前命中位于客观事项名称中。用于宣传商品安全性时仍按禁用词处理。' };
+    }
+    if (rule.word === '国家' && /^(?:标准|规定|政策|法律|统计|机关|发展|治理|版权|税务|安全|利益|秘密|战略|规划|层面|队|版|级|公园|图书馆|法院|博物馆)/u.test(suffix)) {
+      return { ...rule, level: 'low', detail: '当前命中位于客观名称或机构表述中。用于暗示国家级背书时仍按敏感词处理。' };
     }
     if (rule.word === '微信' && /^(?:支付|公众号|小程序|视频号)/u.test(suffix)) {
       return { ...rule, level: 'low', detail: '当前命中位于产品或服务名中。若实际引导站外联系、付款或交易，需要复核。' };
@@ -219,7 +355,7 @@
         if ((!startsLatin || !latin.test(input.value[position - 1] || '')) && (!endsLatin || !latin.test(input.value[endAt] || ''))) {
           const start = input.starts[position];
           const end = input.ends[endAt - 1];
-          candidates.push({ ...contextualRule(rule, input.value.slice(endAt, endAt + 4)), start, end, matched: text.slice(start, end) });
+          candidates.push({ ...contextualRule(rule, input.value.slice(endAt, endAt + 4), input.value.slice(Math.max(0, position - 4), position)), start, end, matched: text.slice(start, end) });
         }
         position = input.value.indexOf(needle, position + 1);
       }
@@ -240,5 +376,5 @@
     return [scenarios.general.label, ...names.map(key => scenarios[key].label)].join(' + ');
   }
 
-  root.Cijian = { levels, levelOrder, scenarios, sources, builtIn, detect, normalize, scenarioLabel };
+  root.Cijian = { levels, levelOrder, scenarios, sources, categories, basisLabels, builtIn, detect, normalize, scenarioLabel };
 })(globalThis);

@@ -1,7 +1,7 @@
 'use strict';
 
-const { levels, levelOrder, scenarios, sources, builtIn, detect, normalize, scenarioLabel } = globalThis.Cijian;
-const catalogDate = '2026-11-25';
+const { levels, levelOrder, scenarios, sources, basisLabels, builtIn, detect, normalize, scenarioLabel } = globalThis.Cijian;
+const catalogDate = '2026-11-29';
 const svg = {
   scan: '<path d="M7 3H4a1 1 0 0 0-1 1v3m14-4h3a1 1 0 0 1 1 1v3M3 17v3a1 1 0 0 0 1 1h3m14-4v3a1 1 0 0 1-1 1h-3M3 12h18"/>',
   book: '<path d="M4 19V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1 0-4h13M8 7h7m-7 4h5"/>',
@@ -39,7 +39,7 @@ const sample = '最近换季，我把这款轻盈面霜加进了日常护肤清�
 const maxCharacters = 20000;
 const pageSize = 40;
 const labels = { check: '文案检测', dictionary: '词库管理', history: '检测历史' };
-const reportLevels = { high: '禁用词', medium: '敏感词', low: '提示' };
+const reportLevels = levels;
 const formatter = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'short', timeStyle: 'short' });
 const get = id => document.getElementById(id);
 const input = get('text');
@@ -311,7 +311,9 @@ function renderHit(hit) {
   term.title = '定位到原文';
   const reference = `第 ${hit.line} 行 · 第 ${hit.column} 字`;
   term.setAttribute('aria-label', `${hit.matched}，定位到${reference}`);
-  keyword.append(element('span', 'risk-badge', reportLevels[hit.level]), term);
+  keyword.append(element('span', 'risk-badge', reportLevels[hit.level]));
+  if (hit.confidence === 'context') keyword.append(element('span', 'confidence-badge', '需语境'));
+  keyword.append(term);
   const origin = hit.scope === 'custom' ? '自定义词库' : scenarios[hit.scope]?.label || '通用词库';
   const library = element('p', 'report-library');
   library.append(element('span', 'report-label', '所属'), origin);
@@ -323,6 +325,7 @@ function renderHit(hit) {
   extra.hidden = true;
   const meta = element('div', 'report-extra-meta');
   meta.append(element('span', '', hit.category), element('span', '', reference));
+  if (hit.basis && basisLabels[hit.basis]) meta.append(element('span', '', `依据：${basisLabels[hit.basis]}`));
   if (sources[hit.source]) meta.append(ruleSource(hit.source, '查看依据'));
   extra.append(meta);
 
@@ -619,7 +622,7 @@ function exportReport() {
   const report = [
     '词检检测报告', `检测词库：${scenarioLabel(scenario)}`, `导出时间：${formatter.format(date)}`,
     `风险命中：${active.length} 处`, '', '命中明细',
-    ...active.map(hit => `第 ${hit.line} 行，第 ${hit.column} 字 | ${levels[hit.level]} | ${hit.matched} | ${hit.category} | ${hit.detail}${hit.suggestion ? ` 建议换为：${hit.suggestion}` : ''}${sources[hit.source] ? ` 规则来源：${sources[hit.source][1]}` : ''}`),
+    ...active.map(hit => `第 ${hit.line} 行，第 ${hit.column} 字 | ${levels[hit.level]} | ${hit.confidence === 'context' ? '需语境' : '确定'} | ${hit.matched} | ${hit.category} | 依据 ${basisLabels[hit.basis] || '—'} | ${hit.detail}${hit.suggestion ? ` 建议换为：${hit.suggestion}` : ''}${sources[hit.source] ? ` 规则来源：${sources[hit.source][1]}` : ''}`),
     '', '原始文案', lastText
   ].join('\r\n');
   const url = URL.createObjectURL(new Blob(['\ufeff', report], { type: 'text/plain;charset=utf-8' }));
@@ -647,7 +650,7 @@ function ruleRow(rule, remove) {
   const row = element('div', `rule-row risk-${rule.level}`);
   const description = rule.scope === 'custom'
     ? rule.suggestion || '需人工确认'
-    : `${rule.category} · ${scenarios[rule.scope]?.label || '所有场景'}`;
+    : `${rule.category} · ${scenarios[rule.scope]?.label || '所有场景'}${rule.confidence === 'context' ? ' · 需语境' : ''}`;
   row.append(element('strong', '', rule.word), element('span', 'risk-badge', levels[rule.level]), element('span', 'muted', description));
   if (remove) row.append(button('移除', 'secondary', remove));
   else if (sources[rule.source]) row.append(ruleSource(rule.source));

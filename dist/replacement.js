@@ -24,9 +24,9 @@
     '独家配方': 'exclusive formula', '专利配方': 'patented formula', '权威认证': 'authoritative certification', '专家推荐': 'expert recommended', '官方指定': 'officially designated', '官方认证': 'officially certified', '国际认证': 'internationally certified', '临床验证': 'clinically validated', '明星同款': 'celebrity style', '加微信': 'connect on WeChat', '加我微信': 'add me on WeChat', '微信转账': 'WeChat transfer', '私下交易': 'off-platform transaction', '线下转账': 'offline transfer', '快速减肥': 'rapid weight loss', '快速瘦身': 'rapid slimming', '治疗失眠': 'treats insomnia', '降血压': 'lowers blood pressure', '降血糖': 'lowers blood sugar', '增强免疫力': 'boosts immunity', '限时特惠': 'limited-time offer', '限量抢购': 'limited stock sale', '即将涨价': 'price increase soon', '仅限今天': 'today only', '卖完即止': 'while stocks last', '买一送一': 'buy one get one free', '免费试用': 'free trial', '免费领取': 'claim for free', '好评返现': 'cashback for positive reviews', '好评免单': 'free order for a positive review', '拍下返现': 'cashback upon ordering', '零元购': 'zero-cost purchase', '赔本清仓': 'clearance at a loss', '转发领红包': 'share to claim a reward', '点击即中奖': 'click to win'
   };
   const emojis = {
-    '排名与领先': '🏆', '绝对化用语': '⭐', '效果承诺': '✨', '安全承诺': '🛡️', '收益承诺': '💰',
-    '资质与宣传依据': '📜', '外部引导': '💬', '医疗与功效': '🩺', '促销用语': '🎁', '广告与营销引导': '🎁',
-    '直播与交易引导': '🎥', '种草与互动': '❤️', '种草夸大宣传': '⭐', '交易与售后': '🛍️', '价格比较': '🏷️', '视频号互动与交易': '🎁', '成分与品质': '🧪', '受限品类': '⚠️'
+    '绝对化与排名': '🏆', '效果与安全承诺': '✨', '收益承诺': '💰', '医疗与功效': '🩺',
+    '成分与品质': '🧪', '资质与背书': '📜', '价格与促销': '🏷️', '交易与售后': '🛍️',
+    '站外导流': '💬', '互动激励': '❤️', '虚假营销与演示': '🎭', '受限品类': '⚠️', '敏感表述': '⚠️'
   };
   const fallbackReadings = new Map();
   for (const [character, reading] of Object.entries(pinyin)) {
