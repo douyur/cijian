@@ -182,3 +182,28 @@ test('每条规则都标注依据类型', () => {
   assert.equal(builtIn.find(rule => rule.word === '最高').basis, 'law');
   assert.equal(builtIn.find(rule => rule.word === '加微信').basis, 'platform');
 });
+
+test('增量词条按新规与平台规则分级', () => {
+  const expected = {
+    '最火': 'high', '100%准确': 'high', '蕞': 'medium', 'zui': 'medium',
+    '长高': 'medium', '杀灭幽门螺旋杆菌': 'high', '改善骨关节': 'high',
+    '央视上榜品牌': 'high', '保过': 'high', '命题组': 'high',
+    '升值潜力': 'high', '学区房': 'medium', '风水': 'high',
+    '0添加': 'medium', '食品级': 'medium', '抗炎': 'medium',
+    '高收益': 'high', '看主页': 'medium', '假助农': 'high',
+    'AI换脸': 'medium', '高仿包': 'high', '水果味电子烟': 'high',
+    '按方抓药': 'high', '赌球': 'high', '今日特惠': 'medium', '零首付': 'medium'
+  };
+  for (const [word, level] of Object.entries(expected)) {
+    const row = builtIn.find(rule => rule.word === word);
+    assert.ok(row, `${word} 应已收录`);
+    assert.equal(row.level, level, word);
+  }
+});
+
+test('增量词条不拆散更长短语，客观语境可降级', () => {
+  assert.deepEqual(hits('全网最火'), ['全网最火:high']);
+  assert.deepEqual(hits('食品级不锈钢内胆'), ['食品级:low']);
+  assert.deepEqual(hits('转运中心发货'), ['转运:low']);
+  assert.deepEqual(hits('高仿真模型'), []);
+});
