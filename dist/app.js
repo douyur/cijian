@@ -1,7 +1,7 @@
 'use strict';
 
 const { levels, levelOrder, scenarios, sources, basisLabels, builtIn, detect, normalize, scenarioLabel } = globalThis.Cijian;
-const catalogDate = '2026-11-30';
+const catalogDate = '2026-12-05';
 const svg = {
   scan: '<path d="M7 3H4a1 1 0 0 0-1 1v3m14-4h3a1 1 0 0 1 1 1v3M3 17v3a1 1 0 0 0 1 1h3m14-4v3a1 1 0 0 1-1 1h-3M3 12h18"/>',
   book: '<path d="M4 19V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1 0-4h13M8 7h7m-7 4h5"/>',

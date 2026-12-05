@@ -207,3 +207,26 @@ test('增量词条不拆散更长短语，客观语境可降级', () => {
   assert.deepEqual(hits('转运中心发货'), ['转运:low']);
   assert.deepEqual(hits('高仿真模型'), []);
 });
+
+test('小红书官方清单词条按清单档位入库', () => {
+  const expected = {
+    '第一品牌': 'high', '世界领先': 'high', '国际品质': 'high', '最受欢迎': 'high',
+    '无需国家质量检测': 'high', '恭喜获奖': 'high', '全民免单': 'high',
+    '治疗腋臭': 'high', '毛发新生': 'high', '斑立净': 'high',
+    '大牌': 'medium', '精确': 'medium', '万人疯抢': 'medium', '抢疯了': 'medium',
+    '补血': 'medium', '头痛': 'medium', '招财进宝': 'medium', '速白': 'medium',
+    '小破站': 'medium'
+  };
+  for (const [word, level] of Object.entries(expected)) {
+    const row = builtIn.find(rule => rule.word === word);
+    assert.ok(row, `${word} 应已收录`);
+    assert.equal(row.level, level, word);
+  }
+  assert.equal(builtIn.find(rule => rule.word === '小破站').category, '站外导流');
+  assert.equal(builtIn.find(rule => rule.word === '免疫力').confidence, 'context');
+});
+
+test('激活在账号与设备语境下降为提示', () => {
+  assert.deepEqual(hits('扫码激活会员'), ['扫码:high', '激活:low']);
+  assert.deepEqual(hits('激活肌肤'), ['激活:medium']);
+});
